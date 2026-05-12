@@ -1,5 +1,7 @@
 import Image from "next/image";
 
+import { Button } from "@/components/ui/button";
+
 export default function Home() {
   return (
     <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
@@ -33,6 +35,17 @@ export default function Home() {
             </a>{" "}
             center.
           </p>
+        </div>
+        <div className="flex flex-col items-center gap-3 sm:items-start">
+          <div className="flex flex-wrap justify-center gap-2 sm:justify-start">
+            <Button type="button">Shadcn Button</Button>
+            <Button type="button" variant="outline">
+              Outline
+            </Button>
+            <Button type="button" variant="secondary">
+              Secondary
+            </Button>
+          </div>
         </div>
         <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
           <a
