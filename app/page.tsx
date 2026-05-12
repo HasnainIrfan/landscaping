@@ -1,65 +1,57 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import { motion } from "framer-motion";
+
+import { Calculator } from "@/components/calculator";
+
+export default function Page() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <div className="relative min-h-dvh overflow-hidden px-4 py-10 sm:px-6 sm:py-14">
+      <motion.div
+        aria-hidden
+        className="pointer-events-none fixed inset-0 -z-10 bg-gradient-to-br from-violet-200 via-fuchsia-100 to-amber-100 dark:from-zinc-950 dark:via-violet-950 dark:to-fuchsia-950"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.8 }}
+      />
+      <motion.div
+        aria-hidden
+        className="pointer-events-none fixed -left-32 top-1/4 -z-10 size-[28rem] rounded-full bg-gradient-to-tr from-violet-400/40 to-transparent blur-3xl dark:from-violet-500/30"
+        animate={{ scale: [1, 1.08, 1], rotate: [0, 6, 0] }}
+              transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
+      />
+      <motion.div
+        aria-hidden
+        className="pointer-events-none fixed -right-24 bottom-0 -z-10 size-[22rem] rounded-full bg-gradient-to-bl from-fuchsia-400/35 to-transparent blur-3xl dark:from-fuchsia-500/25"
+        animate={{ scale: [1, 1.12, 1], rotate: [0, -8, 0] }}
+        transition={{ duration: 22, repeat: Infinity, ease: "easeInOut" }}
+      />
+      <div className="relative z-10 mx-auto flex min-h-[calc(100dvh-5rem)] max-w-5xl flex-col items-stretch justify-center gap-10 md:flex-row md:items-center md:justify-between md:gap-12">
+        <motion.header
+          className="max-w-xl space-y-4 text-center md:text-left"
+          initial={{ opacity: 0, x: -24 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ delay: 0.05, duration: 0.5 }}
+        >
+          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-violet-700/90 dark:text-violet-300/90">
+            Next.js · Tailwind · shadcn · Motion
           </p>
+          <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl md:text-6xl">
+            Numbers in{" "}
+            <span className="bg-gradient-to-r from-violet-600 via-fuchsia-600 to-amber-600 bg-clip-text text-transparent dark:from-violet-300 dark:via-fuchsia-300 dark:to-amber-200">
+              smooth motion
+            </span>
+          </h1>
+          <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">
+            A responsive calculator with tactile keys, animated readout, and a
+            glassmorphism shell—built with real arithmetic you can trust for
+            everyday totals.
+          </p>
+        </motion.header>
+        <div className="flex w-full justify-center md:justify-end">
+          <Calculator />
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+      </div>
     </div>
   );
 }
